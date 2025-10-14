@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seven Segment Display</title>
+<style>
+  body {
+    font-family: monospace;
+    background: #111;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+  }
+
+  .seven-segment {
+    position: relative;
+    width: 200px;
+    height: 400px;
+    margin-bottom: 20px;
+    background: #222;
+    border-radius: 20px;
+    padding: 5%;
+    box-sizing: border-box;
+    box-shadow: inset 0 0 20px #000;
+  }
+
+  .segment {
+    position: absolute;
+    background: #400; /* uit: donkerrood */
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .segment.on {
+    background: #f00; /* aan: felrood */
+    box-shadow: 0 0 15px #f33, inset 0 0 3px #fff;
+  }
+
+  /* Responsive posities met percentages */
+  /* Segment 1: Middelste horizontaal */
+  .segment1 {
+    top: 45%;
+    left: 20%;
+    width: 60%;
+    height: 6%;
+  }
+  /* Segment 2: Linksboven verticaal */
+  .segment2 {
+    top: 10%;
+    left: 10%;
+    width: 6%;
+    height: 35%;
+  }
+  /* Segment 3: Linksonder verticaal */
+  .segment3 {
+    top: 55%;
+    left: 10%;
+    width: 6%;
+    height: 35%;
+  }
+  /* Segment 4: Middenonder horizontaal */
+  .segment4 {
+    bottom: 5%;
+    left: 20%;
+    width: 60%;
+    height: 6%;
+  }
+  /* Segment 5: Rechtsonder verticaal */
+  .segment5 {
+    top: 55%;
+    right: 10%;
+    width: 6%;
+    height: 35%;
+  }
+  /* Segment 6: Rechtsboven verticaal */
+  .segment6 {
+    top: 10%;
+    right: 10%;
+    width: 6%;
+    height: 35%;
+  }
+  /* Segment 7: Middenboven horizontaal */
+  .segment7 {
+    top: 5%;
+    left: 20%;
+    width: 60%;
+    height: 6%;
+  }
+
+  input {
+    font-family: monospace;
+    font-size: 16px;
+    text-align: center;
+    width: 200px;
+    margin-bottom: 10px;
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+    background: #222;
+    color: #fff;
+    box-shadow: inset 0 0 5px #000;
+  }
+
+  button {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #333;
+    color: #fff;
+    font-size: 16px;
+    transition: background 0.2s;
+  }
+
+  button:hover {
+    background: #555;
+  }
+
+  /* Maak het display schaalbaar */
+  @media (max-width: 400px) {
+    .seven-segment {
+      width: 150px;
+      height: 300px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Seven Segment Display</h1>
+
+<div class="seven-segment">
+  <div class="segment segment1" data-bit="0"></div>
+  <div class="segment segment2" data-bit="1"></div>
+  <div class="segment segment3" data-bit="2"></div>
+  <div class="segment segment4" data-bit="3"></div>
+  <div class="segment segment5" data-bit="4"></div>
+  <div class="segment segment6" data-bit="5"></div>
+  <div class="segment segment7" data-bit="6"></div>
+</div>
+
+<input type="text" id="binaryOutput" readonly>
+<button id="copyBtn">Kopieer Binaire String</button>
+
+<script>
+const segments = document.querySelectorAll('.segment');
+const output = document.getElementById('binaryOutput');
+const copyBtn = document.getElementById('copyBtn');
+
+let binary = Array(7).fill(0);
+
+function updateOutput() {
+  output.value = '0b' + binary.join('');
+}
+
+segments.forEach(segment => {
+  segment.addEventListener('click', () => {
+    const index = segment.dataset.bit;
+    binary[index] = binary[index] === 0 ? 1 : 0;
+    segment.classList.toggle('on');
+    updateOutput();
+  });
+});
+
+copyBtn.addEventListener('click', () => {
+  output.select();
+  document.execCommand('copy');
+  alert('Binaire string gekopieerd: ' + output.value);
+});
+
+updateOutput();
+</script>
+
+</body>
+</html>
